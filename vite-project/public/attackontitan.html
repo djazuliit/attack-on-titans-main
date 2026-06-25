@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attack on Titan · Tribute</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&display=swap"
+    rel="stylesheet">
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- created by djazuli dev -->
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="navbar__rule"></div>
+
+    <a href="#" class="navbar__logo" id="logoLink">
+      <span class="navbar__logo-wings">⸸</span>
+      <span class="navbar__logo-text">
+        <span class="navbar__logo-main">ATTACK</span>
+        <span class="navbar__logo-sub">ON TITAN</span>
+      </span>
+      <span class="navbar__logo-wings">⸸</span>
+    </a>
+
+    <ul class="navbar__links" id="navLinks">
+      <li><a href="#" class="navbar__link" data-index="0"><span class="navbar__link-num">01</span>Story</a></li>
+      <li><a href="#" class="navbar__link" data-index="1"><span class="navbar__link-num">02</span>Titans</a></li>
+      <li><a href="#" class="navbar__link" data-index="2"><span class="navbar__link-num">03</span>Soldiers</a></li>
+      <li><a href="#" class="navbar__link" data-index="3"><span class="navbar__link-num">04</span>Walls</a></li>
+      <li><a href="#" class="navbar__link" data-index="4"><span class="navbar__link-num">05</span>Chronicle</a></li>
+      <div class="navbar__indicator" id="indicator"></div>
+    </ul>
+
+    <a href="#" class="navbar__cta">
+      <span class="navbar__cta-inner">
+        <span>Watch Now</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span class="navbar__cta-bg"></span>
+    </a>
+
+    <div class="navbar__rule"></div>
+
+    <button class="navbar__burger" id="burgerBtn" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="navbar__drawer" id="drawer">
+    <div class="navbar__drawer-inner">
+      <a href="#" class="navbar__drawer-link" style="--i:0"><span class="navbar__drawer-num">01</span>Story</a>
+      <a href="#" class="navbar__drawer-link" style="--i:1"><span class="navbar__drawer-num">02</span>Titans</a>
+      <a href="#" class="navbar__drawer-link" style="--i:2"><span class="navbar__drawer-num">03</span>Soldiers</a>
+      <a href="#" class="navbar__drawer-link" style="--i:3"><span class="navbar__drawer-num">04</span>Walls</a>
+      <a href="#" class="navbar__drawer-link" style="--i:4"><span class="navbar__drawer-num">05</span>Chronicle</a>
+      <a href="#" class="navbar__drawer-cta">Watch Now</a>
+    </div>
+  </div>
+  <section class="hero" id="heroSection">
+    <div class="hero__sticky" id="heroSticky">
+      <video class="hero__video" id="heroVideo" muted playsinline preload="auto" loop>
+        <!-- Coba berbagai path -->
+        <source src="./video/one.mp4" type="video/mp4">
+        <source src="video/one.mp4" type="video/mp4">
+        <source src="/video/one.mp4" type="video/mp4">
+        <source src="one.mp4" type="video/mp4">
+        <!-- Fallback ke video online -->
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+      </video>
+
+      <div class="hero__overlay" id="heroOverlay"></div>
+      <div class="hero__grain"></div>
+
+      <!-- chapter 1 -->
+      <div class="hero__chapter hero__ch1">
+        <div class="hero__eyebrow">
+          <span class="hero__rule"></span>
+          <span class="hero__eyebrow-txt">Year 845 · Wall Maria</span>
+          <span class="hero__rule"></span>
+        </div>
+        <h1 class="hero__ch1-title" id="ch1Title">
+          Beyond the <em>Walls</em><br>
+          <span>lies the truth</span>
+        </h1>
+        <p class="hero__ch1-sub" id="ch1Sub">Humanity's last refuge — three walls, one consuming dread.</p>
+      </div>
+
+      <!-- chapter 2 -->
+      <div class="hero__chapter hero__ch2">
+        <p class="hero__ch2-title" id="ch2Title">SHINGEKI NO KYOJIN</p>
+        <p class="hero__ch2-sub" id="ch2Sub">— The day the wall was breached —</p>
+      </div>
+
+      <!-- chapter 3 -->
+      <div class="hero__chapter hero__ch3">
+        <h2 class="hero__ch3-title" id="ch3Title">
+          ATTACK<br><span>ON TITAN</span>
+        </h2>
+        <p class="hero__ch3-sub" id="ch3Sub">Dedicate your heart. Pledge your life.</p>
+      </div>
+
+      <div class="hero__scroll-hint"><span></span></div>
+    </div>
+  </section>
+
+  <section class="ts-section" id="tsSection">
+    <div class="ts-sticky" id="tsSticky">
+      <div class="ts-sky"></div>
+      <div class="ts-ground"></div>
+      <div class="ts-fog" id="tsFog"></div>
+
+      <div class="ts-header" id="tsHeader">
+        <span class="ts-header-rule"></span>
+        <div>
+          <p class="ts-header-eyebrow">Scale of Terror</p>
+          <h2 class="ts-header-title">Titan Size Comparison</h2>
+        </div>
+        <span class="ts-header-rule"></span>
+      </div>
+
+      <div class="ts-stage" id="tsStage">
+      </div>
+
+      <div class="ts-wall-line"><span class="ts-wall-label">Wall Maria · 50 m</span></div>
+      <div class="ts-grain"></div>
+    </div>
+  </section>
+
+  <div class="spacer"></div>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    (function navbar() {
+      const navbar = document.getElementById('navbar');
+      const burger = document.getElementById('burgerBtn');
+      const drawer = document.getElementById('drawer');
+      const indicator = document.getElementById('indicator');
+      const links = document.querySelectorAll('.navbar__link');
+
+      // ---- scroll detection ----
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('navbar--scrolled', window.scrollY > 60);
+      }, { passive: true });
+
+      // ---- burger ----
+      burger.addEventListener('click', () => {
+        burger.classList.toggle('navbar__burger--open');
+        drawer.classList.toggle('navbar__drawer--open');
+      });
+
+      // close drawer on link click
+      document.querySelectorAll('.navbar__drawer-link, .navbar__drawer-cta').forEach(el => {
+        el.addEventListener('click', () => {
+          burger.classList.remove('navbar__burger--open');
+          drawer.classList.remove('navbar__drawer--open');
+        });
+      });
+
+      // ---- indicator hover ----
+      const navLinksContainer = document.getElementById('navLinks');
+
+      function moveIndicator(i) {
+        const el = links[i];
+        if (!el || !indicator) return;
+        const rect = el.getBoundingClientRect();
+        const parentRect = navLinksContainer.getBoundingClientRect();
+        indicator.style.width = rect.width + 'px';
+        indicator.style.transform = `translateX(${rect.left - parentRect.left}px)`;
+        indicator.style.opacity = '1';
+      }
+
+      function hideIndicator() {
+        indicator.style.opacity = '0';
+      }
+
+      links.forEach((link, i) => {
+        link.addEventListener('mouseenter', () => {
+          // remove active class from all
+          links.forEach(l => l.classList.remove('navbar__link--active'));
+          link.classList.add('navbar__link--active');
+          moveIndicator(i);
+        });
+        link.addEventListener('mouseleave', () => {
+          link.classList.remove('navbar__link--active');
+
+        });
+      });
+
+      navLinksContainer.addEventListener('mouseleave', hideIndicator);
+
+      if (links.length) {
+        links[0].classList.add('navbar__link--active');
+        // wait a tick for layout
+        requestAnimationFrame(() => moveIndicator(0));
+      }
+    })();
+
+    // 3. HERO GSAP ANIMATION (video scrub + chapters)
+    (function heroAnimation() {
+      const video = document.getElementById('heroVideo');
+      const section = document.getElementById('heroSection');
+      if (!video || !section) return;
+
+      let videoReady = false;
+      let videoDuration = 10;
+      function tryPlayVideo() {
+        if (!videoReady) return;
+
+        video.play().then(() => {
+          console.log('Video playing');
+          video.pause(); 
+          video.currentTime = 0;
+        }).catch(err => {
+          console.warn('Video autoplay failed:', err);
+          // Coba dengan muted
+          video.muted = true;
+          video.play().then(() => {
+            video.pause();
+            video.currentTime = 0;
+          }).catch(e => console.warn('Still failed:', e));
+        });
+      }
+      document.addEventListener('click', tryPlayVideo, { once: true });
+      document.addEventListener('touchstart', tryPlayVideo, { once: true });
+      document.addEventListener('scroll', tryPlayVideo, { once: true });
+
+      video.addEventListener('loadedmetadata', function () {
+        videoReady = true;
+        videoDuration = video.duration || 10;
+        console.log('Video ready, duration:', videoDuration);
+
+        video.pause();
+        video.currentTime = 0;
+
+        setupHeroAnimation();
+      });
+
+      // Error handling
+      video.addEventListener('error', function (e) {
+        console.warn('Video error:', e);
+        videoReady = false;
+        // Coba reload video
+        video.load();
+        setTimeout(() => {
+          if (!videoReady) {
+            console.warn('Video gagal load, menggunakan fallback');
+            setupHeroAnimation(); // tetap jalan tanpa video
+          }
+        }, 3000);
+      });
+
+      setTimeout(() => {
+        if (!videoReady) {
+          console.warn('Video timeout, menggunakan fallback');
+          setupHeroAnimation();
+        }
+      }, 5000);
+
+      function setupHeroAnimation() {
+        const duration = videoReady ? videoDuration : 10;
+        const scrollLen = Math.min(
+          Math.max(duration * 150, window.innerHeight * 3),
+          window.innerHeight * 8
+        );
+        section.style.height = `${scrollLen + window.innerHeight}px`;
+
+        if (videoReady) {
+          video.pause();
+
+          ScrollTrigger.create({
+            trigger: section,
+            start: 'top top',
+            end: `+=${scrollLen}`,
+            scrub: 1, // scrub dengan smooth
+            onUpdate: (self) => {
+              if (!videoReady) return;
+              const progress = self.progress;
+              const time = Math.min(progress * duration, duration - 0.01);
+              if (isFinite(time) && time >= 0) {
+                if (Math.abs(video.currentTime - time) > 0.01) {
+                  video.currentTime = time;
+                }
+              }
+            },
+            onStart: () => {
+              if (videoReady) video.pause();
+            }
+          });
+        }
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: `+=${scrollLen}`,
+            scrub: 1,
+          },
+          defaults: { ease: 'power3.out' }
+        });
+
+        const ch1Title = document.getElementById('ch1Title');
+        const ch1Sub = document.getElementById('ch1Sub');
+        const ch2Title = document.getElementById('ch2Title');
+        const ch2Sub = document.getElementById('ch2Sub');
+        const ch3Title = document.getElementById('ch3Title');
+        const ch3Sub = document.getElementById('ch3Sub');
+        const overlay = document.getElementById('heroOverlay');
+
+        tl.fromTo(ch1Title,
+          { opacity: 0, y: 60, filter: 'blur(12px)' },
+          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.12 },
+          0.03
+        );
+        tl.fromTo(ch1Sub,
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, duration: 0.1 },
+          0.1
+        );
+        tl.to([ch1Title, ch1Sub],
+          { opacity: 0, y: -40, filter: 'blur(8px)', duration: 0.08 },
+          0.24
+        );
+
+        tl.fromTo(ch2Title,
+          { opacity: 0, letterSpacing: '0.5em', filter: 'blur(18px)' },
+          { opacity: 1, letterSpacing: '0.2em', filter: 'blur(0px)', duration: 0.14 },
+          0.30
+        );
+        tl.fromTo(ch2Sub,
+          { opacity: 0, x: -40 },
+          { opacity: 1, x: 0, duration: 0.1 },
+          0.40
+        );
+        tl.to([ch2Title, ch2Sub],
+          { opacity: 0, y: -30, duration: 0.08 },
+          0.58
+        );
+
+        tl.fromTo(overlay,
+          { opacity: 0.55 },
+          { opacity: 0.10, duration: 0.15 },
+          0.62
+        );
+
+        tl.fromTo(ch3Title,
+          { opacity: 0, scale: 1.15, filter: 'blur(14px)' },
+          { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.16 },
+          0.68
+        );
+        tl.fromTo(ch3Sub,
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.12 },
+          0.80
+        );
+      }
+      if (video.readyState >= 2) {
+        videoReady = true;
+        videoDuration = video.duration || 10;
+        video.pause();
+        video.currentTime = 0;
+        setupHeroAnimation();
+      }
+
+      // Clean up
+      window.addEventListener('beforeunload', () => {
+        ScrollTrigger.getAll().forEach(t => t.kill());
+      });
+    })();
+    (function titanSize() {
+      const TITANS = [
+        { id: 'human', name: 'Human', height: '1.7 m', color: '#c4a450', desc: 'Survey Corps soldier. The brave ones who dare to face the giants.', imgH: 5.8, imgW: 5.9, img: 'images/Human.png' },
+        { id: 'pure', name: 'Pure Titan', height: '4 – 15 m', color: '#b0a090', desc: 'Mindless and relentless. The most common threat beyond the walls.', imgH: 14, imgW: 10, img: 'images/PureTitan.png' },
+        { id: 'armored', name: 'Armored Titan', height: '15 m', color: '#8c8c8c', desc: 'Reiner Braun. Hardened plates make it nearly impenetrable.', imgH: 15.5, imgW: 9, img: 'images/ArmoredTitan.png' },
+        { id: 'female', name: 'Female Titan', height: '14 m', color: '#c49090', desc: 'Annie Leonhart. Agile, crystalline, and terrifyingly intelligent.', imgH: 23.5, imgW: 12.5, img: 'images/FemaleTitan.png' },
+        { id: 'beast', name: 'Beast Titan', height: '17 m', color: '#7a8c6a', desc: 'Zeke Yeager. Ape-like form with devastating projectile attacks.', imgH: 30.5, imgW: 18, img: 'images/BeastTitan.png' },
+        { id: 'colossal', name: 'Colossal Titan', height: '60 m', color: '#c0522a', desc: 'Bertholdt Hoover. The one who broke the gate. Steam Incarnate.', imgH: 50, imgW: 28, img: 'images/col.png' },
+      ];
+
+      const stage = document.getElementById('tsStage');
+      const section = document.getElementById('tsSection');
+      const sticky = document.getElementById('tsSticky');
+      const header = document.getElementById('tsHeader');
+      const fog = document.getElementById('tsFog');
+
+      // Function to create placeholder SVG
+      function createPlaceholder(name, color) {
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="200" height="300" viewBox="0 0 200 300">
+            <rect width="200" height="300" fill="${color}22" stroke="${color}" stroke-width="2"/>
+            <text x="100" y="150" font-family="Cinzel, serif" font-size="16" fill="${color}" text-anchor="middle" dominant-baseline="middle">
+              ${name}
+            </text>
+            <text x="100" y="180" font-family="IM Fell English, serif" font-size="12" fill="${color}88" text-anchor="middle" dominant-baseline="middle">
+              TITAN
+            </text>
+          </svg>
+        `;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      // inject titan elements
+      TITANS.forEach((t, i) => {
+        const slot = document.createElement('div');
+        slot.className = 'ts-titan-slot';
+        slot.style.setProperty('--color', t.color);
+
+        const figure = document.createElement('div');
+        figure.className = 'ts-figure';
+        figure.dataset.index = i;
+
+        const img = document.createElement('img');
+        img.className = 'ts-figure-img';
+        img.src = t.img;
+        img.alt = t.name;
+        img.draggable = false;
+        img.style.height = t.imgH + 'vh';
+        img.style.width = t.imgW + 'vh';
+        img.style.objectFit = 'contain';
+        img.onerror = function () {
+          console.warn(`Image not found: ${t.img}, using placeholder for ${t.name}`);
+          this.src = createPlaceholder(t.name, t.color);
+          // Adjust size for placeholder
+          this.style.height = Math.min(t.imgH, 20) + 'vh';
+          this.style.width = Math.min(t.imgW, 15) + 'vh';
+        };
+
+        const timeoutId = setTimeout(() => {
+          if (!img.complete || img.naturalWidth === 0) {
+            img.src = createPlaceholder(t.name, t.color);
+            img.style.height = Math.min(t.imgH, 20) + 'vh';
+            img.style.width = Math.min(t.imgW, 15) + 'vh';
+          }
+        }, 3000);
+
+        img.onload = function () {
+          clearTimeout(timeoutId);
+        };
+
+        figure.appendChild(img);
+        slot.appendChild(figure);
+
+        const line = document.createElement('div');
+        line.className = 'ts-measure-line';
+        line.style.height = t.imgH + 'vh';
+        line.dataset.index = i;
+        slot.appendChild(line);
+
+        const label = document.createElement('div');
+        label.className = 'ts-label';
+        label.dataset.index = i;
+        label.innerHTML = `
+          <span class="ts-label-height">${t.height}</span>
+          <span class="ts-label-name">${t.name}</span>
+          <span class="ts-label-desc">${t.desc}</span>
+        `;
+        slot.appendChild(label);
+
+        stage.appendChild(slot);
+      });
+
+      const figures = document.querySelectorAll('.ts-figure');
+      const labels = document.querySelectorAll('.ts-label');
+      const lines = document.querySelectorAll('.ts-measure-line');
+
+      const scrollLen = window.innerHeight * (TITANS.length + 1.5);
+      section.style.height = `${scrollLen + window.innerHeight}px`;
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: `+=${scrollLen}`,
+          scrub: 1.2,
+          pin: sticky,
+          pinSpacing: false,
+        },
+      });
+
+      tl.fromTo(header,
+        { opacity: 0, y: -30 },
+        { opacity: 1, y: 0, duration: 0.4 },
+        0
+      );
+
+      TITANS.forEach((_, i) => {
+        const el = figures[i];
+        const label = labels[i];
+        const line = lines[i];
+        if (!el) return;
+        const start = 0.12 + i * 0.15;
+
+        tl.fromTo(el,
+          { yPercent: 110, opacity: 0, filter: 'blur(4px)' },
+          { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power3.out' },
+          start
+        );
+        tl.fromTo([label, line],
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.1 },
+          start + 0.14
+        );
+      });
+
+      tl.fromTo(fog,
+        { opacity: 0.9 },
+        { opacity: 0.15, duration: 1 },
+        0
+      );
+
+      window.addEventListener('beforeunload', () => {
+        ScrollTrigger.getAll().forEach(t => t.kill());
+      });
+    })();
+  </script>
+</body>
+
+</html>
